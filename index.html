@@ -735,5 +735,31 @@ showPage();
 showStatus();
 render();
 </script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+  const SUPABASE_URL = "https://avkfjgyhkajmxovhoswu.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_KHtVQ-2Mdh5WPc8mu0YBUw_deAOLOwF";
+
+  const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+  );
+
+  console.log("Matjar Ali: Supabase client initialized");
+  supabaseClient
+  .from("products")
+  .select("id")
+  .limit(1)
+  .then(({ data, error }) => {
+    if (error) {
+      console.error("Products test failed:", error.message);
+    } else {
+      console.log("Products API works:", data);
+    }
+  });
+</script>
+
 </body>
 </html>
